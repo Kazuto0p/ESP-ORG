@@ -484,7 +484,7 @@ export default function Navbar() {
                   </div>
 
                   {/* Register as Admin Toggle for testing */}
-                  <div className="flex items-center gap-2.5 pt-2 select-none">
+                  {/* <div className="flex items-center gap-2.5 pt-2 select-none">
                     <input
                       type="checkbox"
                       id="isAdminCheckbox"
@@ -495,7 +495,7 @@ export default function Navbar() {
                     <label htmlFor="isAdminCheckbox" className="text-xs font-label-caps text-[#00fbfb] tracking-wider cursor-pointer">
                       REGISTER AS ADMINISTRATOR
                     </label>
-                  </div>
+                  </div> */}
                 </>
               )}
 
