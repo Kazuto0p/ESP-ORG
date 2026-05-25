@@ -65,6 +65,13 @@ export default async function AdminLayout({
                 Manage Roster
               </Link>
               <Link 
+                href="/admin/transmissions" 
+                className="flex items-center gap-3 px-4 py-3 rounded-lg text-[#b9cac9] hover:text-white hover:bg-[#201f1f] border border-transparent hover:border-[#3a4a49]/30 transition-all font-medium"
+              >
+                <span className="material-symbols-outlined text-[20px]" data-icon="feed">feed</span>
+                Manage News
+              </Link>
+              <Link 
                 href="/admin/cleanup" 
                 className="flex items-center gap-3 px-4 py-3 rounded-lg text-[#b9cac9] hover:text-white hover:bg-[#201f1f] border border-transparent hover:border-[#3a4a49]/30 transition-all font-medium"
               >

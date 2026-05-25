@@ -2,12 +2,14 @@ import React from 'react';
 import Link from 'next/link';
 import { getOrgName } from '@/actions/config';
 import { getPlayers } from '@/actions/players';
+import { getTransmissions } from '@/actions/transmissions';
 
 export const dynamic = 'force-dynamic';
 
 export default async function AdminDashboardOverview() {
   const orgName = await getOrgName();
   const players = await getPlayers();
+  const transmissions = await getTransmissions();
 
   return (
     <div className="space-y-8 animate-fadeIn">
@@ -25,13 +27,13 @@ export default async function AdminDashboardOverview() {
       </div>
 
       {/* Grid Status Cards */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {/* Org Name Card */}
         <div className="glass-card p-6 flex flex-col justify-between min-h-[160px]">
           <div>
             <span className="material-symbols-outlined text-[#00fbfb] text-3xl mb-4" data-icon="shield">shield</span>
             <h3 className="font-headline-md text-lg text-white font-bold uppercase">Org Identity</h3>
-            <p className="text-2xl font-black text-white mt-2 tracking-tight">{orgName}</p>
+            <p className="text-xl font-black text-white mt-2 tracking-tight">{orgName}</p>
           </div>
           <Link 
             href="/admin/config" 
@@ -52,7 +54,22 @@ export default async function AdminDashboardOverview() {
             href="/admin/players" 
             className="text-xs text-[#00fbfb] font-label-caps tracking-widest mt-4 hover:underline flex items-center gap-1"
           >
-            MANAGE PLAYERS <span className="material-symbols-outlined text-[12px]" data-icon="chevron_right">chevron_right</span>
+            MANAGE ROSTER <span className="material-symbols-outlined text-[12px]" data-icon="chevron_right">chevron_right</span>
+          </Link>
+        </div>
+
+        {/* Transmissions Card */}
+        <div className="glass-card p-6 flex flex-col justify-between min-h-[160px]">
+          <div>
+            <span className="material-symbols-outlined text-[#00fbfb] text-3xl mb-4" data-icon="feed">feed</span>
+            <h3 className="font-headline-md text-lg text-white font-bold uppercase">News Feeds</h3>
+            <p className="text-4xl font-black text-[#00fbfb] mt-2">{transmissions.length}</p>
+          </div>
+          <Link 
+            href="/admin/transmissions" 
+            className="text-xs text-[#00fbfb] font-label-caps tracking-widest mt-4 hover:underline flex items-center gap-1"
+          >
+            MANAGE NEWS <span className="material-symbols-outlined text-[12px]" data-icon="chevron_right">chevron_right</span>
           </Link>
         </div>
 
@@ -77,14 +94,25 @@ export default async function AdminDashboardOverview() {
         <h2 className="font-headline-md text-2xl text-white font-bold uppercase tracking-tight mb-4">
           Quick Actions
         </h2>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <Link 
-            href="/admin/players?action=add" 
+            href="/admin/players" 
             className="flex items-center justify-between p-4 rounded-lg bg-[#201f1f]/50 hover:bg-[#2a2a2a] border border-[#3a4a49]/30 transition-all group"
           >
             <div className="flex items-center gap-3">
               <span className="material-symbols-outlined text-[#00fbfb]" data-icon="person_add">person_add</span>
               <span className="text-white font-semibold">Add New Player</span>
+            </div>
+            <span className="material-symbols-outlined text-[#b9cac9] group-hover:text-[#00fbfb] transition-colors" data-icon="arrow_forward">arrow_forward</span>
+          </Link>
+
+          <Link 
+            href="/admin/transmissions" 
+            className="flex items-center justify-between p-4 rounded-lg bg-[#201f1f]/50 hover:bg-[#2a2a2a] border border-[#3a4a49]/30 transition-all group"
+          >
+            <div className="flex items-center gap-3">
+              <span className="material-symbols-outlined text-[#00fbfb]" data-icon="post_add">post_add</span>
+              <span className="text-white font-semibold">Publish News</span>
             </div>
             <span className="material-symbols-outlined text-[#b9cac9] group-hover:text-[#00fbfb] transition-colors" data-icon="arrow_forward">arrow_forward</span>
           </Link>

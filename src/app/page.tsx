@@ -3,11 +3,58 @@
 import React, { useEffect, useRef } from "react";
 import Link from "next/link";
 import { useOrg } from "@/context/OrgContext";
+import { getTransmissions } from "@/actions/transmissions";
 
 export default function Home() {
   const { orgName } = useOrg();
   const heroRef = useRef<HTMLDivElement>(null);
   const layerRef = useRef<HTMLImageElement>(null);
+
+  const [transmissions, setTransmissions] = React.useState<any[]>([]);
+
+  React.useEffect(() => {
+    async function loadTransmissions() {
+      try {
+        const list = await getTransmissions();
+        setTransmissions(list);
+      } catch (err) {
+        console.error("Failed to load news transmissions:", err);
+      }
+    }
+    loadTransmissions();
+  }, []);
+
+  const defaultNews = [
+    {
+      _id: "default-1",
+      category: "TOURNAMENT",
+      date: "OCTOBER 14, 2024",
+      title: "Major Victory in Tokyo",
+      content: "Our Valorant squad secured a historic 3-0 sweep in the Tokyo Masters finals, dominating the server from the first map.",
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuAaGtTbx87ZkGu7qK7F4PpVNoVVWtdlAEB7NZ810iRClzyaRHx8w3O_Xym_jiWWJNMdsI2mlBJdaQvSTRAQ06GeRf8apHXukhZn80cj_6oKpHAEYMKjriMDM6bhw-m3mR4XMRyMRKf-dp6pU6uAfHlFTfkaS2SlBdHdZh1Yafm3nj6BBm23QNnj71QkJWW_HY_vL7jLcT8mfhpiXLJ6zdbnxWAztn2Xi-vX9YIDgEot6sQ4DzoaFTnLnCQRx6pYYrUQMN6bXmF_pRQW",
+      readMoreUrl: "/matches"
+    },
+    {
+      _id: "default-2",
+      category: "ROSTER",
+      date: "OCTOBER 12, 2024",
+      title: "New Roster Announcement",
+      content: `Introducing the new ${orgName} League of Legends roster for the 2025 season. A mix of legendary veterans and rookie prodigies.`,
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuCVrz-eSU0rAHgscHNSxaWE-f7xH6MY6x29yB9ym_Lg_PAmBi3YV93kSGnuAkTwPETnHYBOogAznqD_aoquN-Bljqhw-lHcVKxxfSKQ4t_GPqlRuRj3GSloV5PgV3WiZ9IZOOsr7XBagUu-85b972wYiDfL1DZfg8PGEuvCH49Md1foTciAwCS1D_Y7aRw2IS9FIJL5fzlhbww2_TYCgE-3kGhV8TPs2j4C0sHmqmCq7j5-6fZaeF1Y4CV5oqrSvt5loJVo6_GJUehB",
+      readMoreUrl: "/rosters"
+    },
+    {
+      _id: "default-3",
+      category: "VLOG",
+      date: "OCTOBER 09, 2024",
+      title: "Vlog: Behind the Scenes",
+      content: `Take an exclusive look inside the ${orgName.split(" ")[0]} training facility in Berlin. Learn how our teams prepare mentally and physically.`,
+      image: "https://lh3.googleusercontent.com/aida-public/AB6AXuD9X3kiKVvWolEn39tDh34Nwj4uavoNoh-PspSwu1aDWeRZOjBPItDnzEwWmoJVIOBkYi97sisJEVTG5aFdjgtuGiSbItB2j0EboLKqhyP2eHSh7tSVFfRZOlyrJmTkbrfpjkwYCC2VGXQwc6vn_JTqSeQXhOCNao-ceYqD_8pxzxLZLL3xhX2kMUz2QfZkFQ7jIpYCOA0mOMhBsZz4avErl6JZmepwp-4AADO1fprPq9nn3rQZdlM1dPr4h0M-pGrgvKv8-Q5qGIpe",
+      readMoreUrl: "/"
+    }
+  ];
+
+  const newsFeed = transmissions.length > 0 ? transmissions : defaultNews;
 
   useEffect(() => {
     // Parallax scroll fallback listener for browsers without CSS scroll-timeline support
@@ -124,106 +171,45 @@ export default function Home() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter">
-            
-            {/* News Card 1 */}
-            <div className="group cyber-border bg-[#131313]/60 border border-[#3a4a49]/30 p-1 relative overflow-hidden clip-corner hover:border-[#00fbfb]/50 transition-all duration-300 flex flex-col justify-between">
-              <div>
-                <div className="relative aspect-video overflow-hidden">
-                  <img
-                    alt="Victory in Tokyo"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAaGtTbx87ZkGu7qK7F4PpVNoVVWtdlAEB7NZ810iRClzyaRHx8w3O_Xym_jiWWJNMdsI2mlBJdaQvSTRAQ06GeRf8apHXukhZn80cj_6oKpHAEYMKjriMDM6bhw-m3mR4XMRyMRKf-dp6pU6uAfHlFTfkaS2SlBdHdZh1Yafm3nj6BBm23QNnj71QkJWW_HY_vL7jLcT8mfhpiXLJ6zdbnxWAztn2Xi-vX9YIDgEot6sQ4DzoaFTnLnCQRx6pYYrUQMN6bXmF_pRQW"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="bg-[#00fbfb] text-black font-label-caps text-[10px] px-2 py-1 font-bold rounded-sm tracking-wider">
-                      TOURNAMENT
-                    </span>
+            {newsFeed.map((newsItem) => (
+              <div
+                key={newsItem._id}
+                className="group cyber-border bg-[#131313]/60 border border-[#3a4a49]/30 p-1 relative overflow-hidden clip-corner hover:border-[#00fbfb]/50 transition-all duration-300 flex flex-col justify-between"
+              >
+                <div>
+                  <div className="relative aspect-video overflow-hidden">
+                    <img
+                      alt={newsItem.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      src={newsItem.image}
+                    />
+                    <div className="absolute top-4 left-4">
+                      <span className="bg-[#00fbfb] text-black font-label-caps text-[10px] px-2 py-1 font-bold rounded-sm tracking-wider">
+                        {newsItem.category}
+                      </span>
+                    </div>
+                  </div>
+                  <div className="p-6">
+                    <p className="font-label-caps text-[11px] text-[#b9cac9]/60 mb-2">{newsItem.date}</p>
+                    <h4 className="font-headline-md text-[20px] text-white group-hover:text-[#00fbfb] transition-colors mb-3 uppercase font-bold tracking-tight">
+                      {newsItem.title}
+                    </h4>
+                    <p className="font-body-md text-[#b9cac9] text-[14px] leading-relaxed line-clamp-3">
+                      {newsItem.content}
+                    </p>
                   </div>
                 </div>
-                <div className="p-6">
-                  <p className="font-label-caps text-[11px] text-[#b9cac9]/60 mb-2">OCTOBER 14, 2024</p>
-                  <h4 className="font-headline-md text-[20px] text-white group-hover:text-[#00fbfb] transition-colors mb-3 uppercase font-bold tracking-tight">
-                    Major Victory in Tokyo
-                  </h4>
-                  <p className="font-body-md text-[#b9cac9] text-[14px] leading-relaxed line-clamp-3">
-                    Our Valorant squad secured a historic 3-0 sweep in the Tokyo Masters finals, dominating the server from the first map.
-                  </p>
+                <div className="p-6 pt-0 mt-auto">
+                  <Link
+                    href={newsItem.readMoreUrl || "/"}
+                    className="text-[#00fbfb] font-label-caps text-[12px] font-bold tracking-wider hover:underline flex items-center gap-1"
+                  >
+                    READ ARTICLE
+                    <span className="material-symbols-outlined text-[14px]">arrow_right_alt</span>
+                  </Link>
                 </div>
               </div>
-              <div className="p-6 pt-0 mt-auto">
-                <button className="text-[#00fbfb] font-label-caps text-[12px] font-bold tracking-wider hover:underline flex items-center gap-1">
-                  READ ARTICLE
-                  <span className="material-symbols-outlined text-[14px]">arrow_right_alt</span>
-                </button>
-              </div>
-            </div>
-
-            {/* News Card 2 */}
-            <div className="group cyber-border bg-[#131313]/60 border border-[#3a4a49]/30 p-1 relative overflow-hidden clip-corner hover:border-[#00fbfb]/50 transition-all duration-300 flex flex-col justify-between">
-              <div>
-                <div className="relative aspect-video overflow-hidden">
-                  <img
-                    alt="New Roster"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCVrz-eSU0rAHgscHNSxaWE-f7xH6MY6x29yB9ym_Lg_PAmBi3YV93kSGnuAkTwPETnHYBOogAznqD_aoquN-Bljqhw-lHcVKxxfSKQ4t_GPqlRuRj3GSloV5PgV3WiZ9IZOOsr7XBagUu-85b972wYiDfL1DZfg8PGEuvCH49Md1foTciAwCS1D_Y7aRw2IS9FIJL5fzlhbww2_TYCgE-3kGhV8TPs2j4C0sHmqmCq7j5-6fZaeF1Y4CV5oqrSvt5loJVo6_GJUehB"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="bg-[#00fbfb] text-black font-label-caps text-[10px] px-2 py-1 font-bold rounded-sm tracking-wider">
-                      ROSTER
-                    </span>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <p className="font-label-caps text-[11px] text-[#b9cac9]/60 mb-2">OCTOBER 12, 2024</p>
-                  <h4 className="font-headline-md text-[20px] text-white group-hover:text-[#00fbfb] transition-colors mb-3 uppercase font-bold tracking-tight">
-                    New Roster Announcement
-                  </h4>
-                  <p className="font-body-md text-[#b9cac9] text-[14px] leading-relaxed line-clamp-3">
-                    Introducing the new {orgName} League of Legends roster for the 2025 season. A mix of legendary veterans and rookie prodigies.
-                  </p>
-                </div>
-              </div>
-              <div className="p-6 pt-0 mt-auto">
-                <button className="text-[#00fbfb] font-label-caps text-[12px] font-bold tracking-wider hover:underline flex items-center gap-1">
-                  READ ARTICLE
-                  <span className="material-symbols-outlined text-[14px]">arrow_right_alt</span>
-                </button>
-              </div>
-            </div>
-
-            {/* News Card 3 */}
-            <div className="group cyber-border bg-[#131313]/60 border border-[#3a4a49]/30 p-1 relative overflow-hidden clip-corner hover:border-[#00fbfb]/50 transition-all duration-300 flex flex-col justify-between">
-              <div>
-                <div className="relative aspect-video overflow-hidden">
-                  <img
-                    alt="Behind Scenes"
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuD9X3kiKVvWolEn39tDh34Nwj4uavoNoh-PspSwu1aDWeRZOjBPItDnzEwWmoJVIOBkYi97sisJEVTG5aFdjgtuGiSbItB2j0EboLKqhyP2eHSh7tSVFfRZOlyrJmTkbrfpjkwYCC2VGXQwc6vn_JTqSeQXhOCNao-ceYqD_8pxzxLZLL3xhX2kMUz2QfZkFQ7jIpYCOA0mOMhBsZz4avErl6JZmepwp-4AADO1fprPq9nn3rQZdlM1dPr4h0M-pGrgvKv8-Q5qGIpe"
-                  />
-                  <div className="absolute top-4 left-4">
-                    <span className="bg-[#00fbfb] text-black font-label-caps text-[10px] px-2 py-1 font-bold rounded-sm tracking-wider">
-                      VLOG
-                    </span>
-                  </div>
-                </div>
-                <div className="p-6">
-                  <p className="font-label-caps text-[11px] text-[#b9cac9]/60 mb-2">OCTOBER 09, 2024</p>
-                  <h4 className="font-headline-md text-[20px] text-white group-hover:text-[#00fbfb] transition-colors mb-3 uppercase font-bold tracking-tight">
-                    Vlog: Behind the Scenes
-                  </h4>
-                  <p className="font-body-md text-[#b9cac9] text-[14px] leading-relaxed line-clamp-3">
-                    Take an exclusive look inside the {orgName.split(" ")[0]} training facility in Berlin. Learn how our teams prepare mentally and physically.
-                  </p>
-                </div>
-              </div>
-              <div className="p-6 pt-0 mt-auto">
-                <button className="text-[#00fbfb] font-label-caps text-[12px] font-bold tracking-wider hover:underline flex items-center gap-1">
-                  READ ARTICLE
-                  <span className="material-symbols-outlined text-[14px]">arrow_right_alt</span>
-                </button>
-              </div>
-            </div>
-
+            ))}
           </div>
         </div>
       </section>

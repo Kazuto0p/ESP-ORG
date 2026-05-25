@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useOrg } from "@/context/OrgContext";
+import { getPlayers } from "@/actions/players";
 
 interface Player {
   id: string;
@@ -190,7 +191,40 @@ const rostersData: Record<string, TeamRoster> = {
 export default function RostersPage() {
   const { orgName } = useOrg();
   const [activeCategory, setActiveCategory] = useState<string>("MOBILE LEGENDS");
+  const [dbPlayers, setDbPlayers] = useState<any[]>([]);
+
+  useEffect(() => {
+    async function loadDbPlayers() {
+      try {
+        const roster = await getPlayers();
+        setDbPlayers(roster);
+      } catch (err) {
+        console.error("Failed to load db players on rosters:", err);
+      }
+    }
+    loadDbPlayers();
+  }, []);
+
   const activeRoster = rostersData[activeCategory] || rostersData["MOBILE LEGENDS"];
+
+  // Filter and map database players matching activeCategory
+  const gameDbPlayers = dbPlayers
+    .filter((p) => p.game === activeCategory)
+    .map((p) => ({
+      id: p._id,
+      tag: p.alias.toUpperCase(),
+      name: p.realName,
+      role: p.role.toUpperCase(),
+      image: p.realImage || p.silhouetteImage,
+      badge: "PRO PLAYER",
+      stats: [
+        { label: "Win Rate", value: "75.0%" },
+        { label: "KDA Ratio", value: "4.5" },
+        { label: "Matches", value: "150" }
+      ]
+    }));
+
+  const allPlayers = [...activeRoster.players, ...gameDbPlayers];
 
   return (
     <div className="min-h-screen bg-[#0A0A0A] text-[#e5e2e1] py-12 px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto font-body-md">
@@ -237,12 +271,12 @@ export default function RostersPage() {
               MAIN SQUAD <span className="text-[#00fbfb]">/ ROSTER</span>
             </h2>
             <span className="font-label-caps text-[11px] text-[#b9cac9]/50 tracking-wider">
-              ACTIVE ROSTER [{activeRoster.players.length} Players]
+              ACTIVE ROSTER [{allPlayers.length} Players]
             </span>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-gutter">
-            {activeRoster.players.map((player) => (
+            {allPlayers.map((player) => (
               <div
                 key={player.id}
                 className="glass-card p-4 group relative overflow-hidden bg-[#131313]/60 border border-[#3a4a49]/30 hover:border-[#00fbfb]/50 transition-all duration-300 flex flex-col justify-between"
