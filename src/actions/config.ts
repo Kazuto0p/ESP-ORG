@@ -3,10 +3,26 @@
 import { revalidatePath } from 'next/cache';
 import connectToDatabase from '@/lib/mongodb';
 import GlobalConfig from '@/models/GlobalConfig';
+import User from '@/models/User';
+import { hashPassword } from '@/actions/auth';
 
 export async function getOrgName(): Promise<string> {
   try {
     await connectToDatabase();
+    
+    // Auto-seed default admin user if none exists in DB
+    const adminExists = await User.findOne({ role: 'admin' });
+    if (!adminExists) {
+      const hashed = await hashPassword('admin123');
+      await User.create({
+        username: 'admin',
+        email: 'admin@esp.gg',
+        passwordHash: hashed,
+        role: 'admin'
+      });
+      console.log('Seeded default administrator successfully.');
+    }
+
     let config = await GlobalConfig.findOne();
     if (!config) {
       config = await GlobalConfig.create({ orgName: 'NEXUS ELITE' });

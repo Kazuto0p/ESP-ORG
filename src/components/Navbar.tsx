@@ -156,7 +156,8 @@ export default function Navbar() {
   };
 
   return (
-    <nav className="fixed top-0 w-full z-50 bg-[#131313]/80 backdrop-blur-3xl border-b border-[#3a4a49]/30 h-20 glass-nav">
+    <>
+      <nav className="fixed top-0 w-full z-50 bg-[#131313]/80 backdrop-blur-3xl border-b border-[#3a4a49]/30 h-20 glass-nav">
       <div className="flex justify-between items-center h-full px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto">
         
         {/* Logo */}
@@ -375,8 +376,9 @@ export default function Navbar() {
           </div>
         </div>
       )}
+    </nav>
 
-      {/* Cyberpunk Authentication Modal */}
+    {/* Cyberpunk Authentication Modal */}
       {isAuthModalOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md animate-fadeIn">
           <div className="relative w-full max-w-md glass-card p-6 md:p-8 border border-[#00fbfb]/30 shadow-[0_0_50px_rgba(0,251,251,0.15)] flex flex-col justify-between">
@@ -508,6 +510,6 @@ export default function Navbar() {
           </div>
         </div>
       )}
-    </nav>
+    </>
   );
 }
