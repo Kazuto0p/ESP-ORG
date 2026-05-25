@@ -8,6 +8,8 @@ import Footer from "@/components/Footer";
 import CartDrawer from "@/components/CartDrawer";
 import { getOrgName } from "@/actions/config";
 
+export const dynamic = 'force-dynamic';
+
 const spaceGrotesk = Space_Grotesk({
   variable: "--font-space-grotesk",
   subsets: ["latin"],

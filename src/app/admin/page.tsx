@@ -3,6 +3,8 @@ import Link from 'next/link';
 import { getOrgName } from '@/actions/config';
 import { getPlayers } from '@/actions/players';
 
+export const dynamic = 'force-dynamic';
+
 export default async function AdminDashboardOverview() {
   const orgName = await getOrgName();
   const players = await getPlayers();

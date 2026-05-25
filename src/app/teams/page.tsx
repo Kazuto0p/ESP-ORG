@@ -2,6 +2,8 @@ import React from 'react';
 import PlayerCard from '@/components/PlayerCard';
 import { getPlayers } from '@/actions/players';
 
+export const dynamic = 'force-dynamic';
+
 export default async function TeamsPage() {
   const players = await getPlayers();
 
